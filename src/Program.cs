@@ -12,7 +12,7 @@ using System.Windows.Forms;
 
 [assembly: AssemblyTitle("TADATV")]
 [assembly: AssemblyProduct("TADATV - QO-100 DATV İstasyonu")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 namespace Qo100
 {

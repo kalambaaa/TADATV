@@ -330,7 +330,7 @@ namespace Qo100
             string key = demo + "|" + Cfg.S("rxDev") + "|" + Cfg.D("rxGain"); if (key != refKey) { refKey = key; refDensity = double.NaN; }
             double fb = If(Beacon) - c0; if (an.InSpan(fb, BeaconSr)) { var b = an.Channel(fb, BeaconSr); if (b.Present && b.CnDb > 2) refDensity = Ema(refDensity, b.DensityDb, 0.1); }
             double own = txState == 2 ? If(Cfg.D("txFreq")) - c0 : fr, ors = txState == 2 ? Cfg.D("txSr") * 1e3 : rs; double r = double.NaN;
-            if (an.InSpan(own, ors)) { var o = txState == 2 ? an.Channel(own, ors) : cr; if (o.Present) r = o.DensityDb - refDensity; }
+            if ((txState == 2 || !nb) && an.InSpan(own, ors)) { var o = txState == 2 ? an.Channel(own, ors) : cr; if (o.Present) r = o.DensityDb - refDensity; }      // dinlenen SSB/CW, DATV beacon'iyla kiyaslanmaz
             relDb = Ema(relDb, r, 0.25);
         }
 
