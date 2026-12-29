@@ -1,0 +1,9 @@
+# Kisisel dosyalar: cagri isareti, radyo adresi, gunluk, kayitlar
+ayarlar.json
+ayarlar.json.*
+gunluk.txt
+kayitlar/
+
+# Derleme ciktisi ve ucuncu taraf kitapliklar
+*.exe
+*.dll
