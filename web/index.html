@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>TADATV – QO-100 DATV İstasyonu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b1613'/><path d='M5 23a11 11 0 0 1 22 0' fill='%23f1e6c8'/><path d='M16 23l6-10' stroke='%23b3261e' stroke-width='2.4'/></svg>">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true"><filter id="cekic" x="0" y="0" width="100%" height="100%"><feTurbulence type="turbulence" baseFrequency=".055" numOctaves="2" seed="8"/><feDiffuseLighting lighting-color="#fff" surfaceScale="1.6" diffuseConstant="1"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter></svg>
+<main id="rack">
+  <div class="paint" aria-hidden="true"></div><div class="cheek l"></div><div class="cheek r"></div>
+
+  <header>
+    <div class="brass name"><b>TADATV</b><span>QO-100 DATV İSTASYONU</span></div>
+    <button class="toggle" id="swDemo" role="switch" aria-label="Çalışma modu"><i></i><span>CANLI</span><span>DENEME</span></button>
+    <div class="tape" id="tape" role="status" aria-live="polite"><span id="tapeText"></span></div>
+    <button class="plate" id="callPlate" title="Çağrı işaretini değiştir"><small>ÇAĞRI İŞARETİ</small><b id="call">—</b></button>
+    <div class="onair" id="onair"><b>YAYINDA</b></div>
+    <button class="push" id="btnService">SERVİS</button>
+  </header>
+
+  <section class="tv" aria-label="Alıcı ekranı">
+    <div class="tube" id="tube"><canvas id="snow" width="220" height="124"></canvas><img id="rxImg" alt="Alınan görüntü"><div class="osd" id="osd"></div><div class="found" id="found" hidden><div class="fhead"><b id="fHead"></b><span id="fNote"></span></div><div class="fcols"><div><h4>DAR BANT</h4><div id="fNb"></div></div><div><h4>GENİŞ BANT</h4><div id="fWb"></div></div></div></div><div class="glass"></div></div>
+    <div class="tvbar"><canvas class="knob" id="kVol" data-w="84" data-h="78"></canvas>
+      <div class="svc"><b id="svc">—</b><span id="svcInfo"></span></div>
+      <button class="push red" id="btnRec"><i class="lamp"></i>KAYIT</button><button class="push" id="btnFull">TAM EKRAN</button></div>
+  </section>
+
+  <section id="rxGauges" class="gauges" aria-label="Alıcı göstergeleri"></section>
+
+  <section class="scope" aria-label="Faz osiloskobu">
+    <canvas id="scope" data-w="250" data-h="250"></canvas>
+    <div class="lamps"><span class="jewel g" id="lSig"><i></i>SİNYAL</span><span class="jewel g" id="lLock"><i></i>KİLİT</span><span class="jewel g" id="lTs"><i></i>GÖRÜNTÜ</span><span class="jewel a" id="lDemo"><i></i>DENEME</span></div>
+    <div class="modcod" id="modcod">FAZ OSİLOSKOBU</div>
+  </section>
+
+  <section class="dial" aria-label="Frekans kadranı">
+    <div class="keys" role="group" aria-label="Band tuşları"><button data-view="all">TÜM BAND</button><button data-view="nb">DAR</button><button data-view="wb">GENİŞ</button><button id="btnSweep" class="hot"><i class="lamp"></i>TARA</button><button id="btnPlan">PLAN</button></div>
+    <canvas id="dial" data-w="1056" data-h="168" tabindex="0" role="slider" aria-label="Frekans kadranı"></canvas></section>
+
+  <section class="tune" aria-label="Akort">
+    <div class="nixie" id="nixie" aria-live="off"></div>
+    <div class="nixcap"><span id="nixCap">ALIŞ MHz</span><span id="nixUp"></span></div>
+    <canvas class="knob" id="kTune" data-w="132" data-h="124"></canvas>
+    <div class="tunebtn">
+      <button class="toggle sm" id="swSel" role="switch" aria-label="Akort edilen"><i></i><span>ALIŞ</span><span>VERİŞ</span></button>
+      <button class="toggle sm" id="swLink" role="switch" aria-label="Veriş alışı izler"><i></i><span>KİLİTLİ</span><span>AYRI</span></button>
+      <button class="push" id="btnFine">İNCE</button><button class="push" id="btnBeacon">BEACON</button>
+    </div>
+  </section>
+
+  <section class="rxctl" aria-label="Alıcı kumandaları">
+    <h2>ALICI</h2>
+    <button class="toggle big" id="swRx" role="switch" aria-label="Alıcı"><i></i><span>AÇIK</span><span>KAPALI</span></button>
+    <canvas class="knob" id="rSr" data-w="176" data-h="150"></canvas>
+    <canvas class="knob" id="kGain" data-w="126" data-h="120"></canvas>
+    <canvas id="clock" data-w="122" data-h="122"></canvas>
+    <div class="cap srcap">SEMBOL HIZI kS/s</div><div class="cap gcap">RF KAZANCI dB</div><div class="cap ccap">SAAT UTC</div>
+  </section>
+
+  <section class="txctl" aria-label="Verici">
+    <h2>VERİCİ</h2>
+    <div class="mon"><div class="montube"><img id="txImg" alt="Yayın monitörü"><div class="osd" id="txOsd"></div><div class="glass"></div></div><span id="txInfo">YAYIN MONİTÖRÜ</span></div>
+    <div id="txGauges" class="gauges"></div>
+    <canvas class="knob" id="rSrc" data-w="186" data-h="132"></canvas>
+    <canvas class="knob" id="rTsr" data-w="150" data-h="132"></canvas>
+    <canvas class="knob" id="rMod" data-w="196" data-h="132"></canvas>
+    <canvas class="knob" id="rFec" data-w="156" data-h="132"></canvas>
+    <canvas class="knob" id="kPwr" data-w="152" data-h="132"></canvas>
+    <div class="txsw"><button class="toggle" id="swStby" role="switch" aria-label="Hazırlık"><i></i><span>HAZIRLIK</span><span>KAPALI</span></button>
+      <button class="toggle guard" id="swArm" role="switch" aria-label="Emniyet"><i></i><span>EMNİYET AÇIK</span><span>EMNİYETTE</span></button></div>
+    <button class="ptt" id="ptt" aria-pressed="false"><b>YAYIN</b></button>
+    <div class="caps"><span>KAYNAK</span><span>SEMBOL HIZI kS/s</span><span>MODÜLASYON</span><span>FEC</span><span>GÜÇ dB</span></div>
+    <div class="plan" id="plan"></div>
+  </section>
+</main>
+
+<dialog id="ask"><h3 id="askT"></h3><p id="askP"></p><div class="row"><button class="push" id="askMon">BATC MONİTÖRÜNÜ AÇ</button><button class="push" id="askNo">VAZGEÇ</button><button class="push red" id="askYes">YİNE DE YAYINLA</button></div></dialog>
+
+<dialog id="card"><div class="paper" tabindex="-1" autofocus><h3>QO-100 BAND PLANI</h3><div class="plans" id="plans"></div></div><form method="dialog" class="row"><button class="push" value="ok">KARTI KALDIR</button></form></dialog>
+
+<dialog id="service">
+  <form method="dialog"><h3>SERVİS KAPAĞI</h3>
+  <div class="cols">
+    <fieldset><legend>İstasyon</legend>
+      <label>Çağrı işareti<input data-k="call" maxlength="15" placeholder="TA1ABC"></label>
+      <label>Yayın süre sınırı (dk)<input data-k="txMax" type="number" min="1" max="60"></label>
+      <label>0 dB'deki anten gücü (W, isteğe bağlı)<input data-k="txW" type="number" min="0" max="200" step="0.1"></label>
+      <label class="chk"><input data-k="txLimit" type="checkbox">Güç sınırlayıcı: beacon'ın 1 dB altında tut</label>
+      <label>Yayın roll-off<select data-k="txAlpha"><option>0.35</option><option>0.25</option><option>0.2</option><option>0.15</option><option>0.1</option></select></label>
+    </fieldset>
+    <fieldset><legend>Radyo</legend>
+      <label>Alıcı<select data-k="rxDev" id="selRx"></select></label>
+      <label>Verici<select data-k="txDev" id="selTx"></select></label>
+      <label>Pluto adresi<input data-k="pluto" placeholder="192.168.2.1"></label>
+<label>IQ dosyası yolu (.sdriq)<input data-k="iqFile" placeholder="C:\kayit\beacon.sdriq"></label>
+      <label>LNB osilatörü (MHz)<input data-k="lnbLo" type="number" step="0.001"></label>
+      <label>LNB düzeltmesi (kHz)<span class="inl"><input data-k="lnbCorr" type="number" step="0.001"><button type="button" class="push" id="btnCal">BEACON'DAN ÖLÇ</button></span></label>
+      <label>Veriş düzeltmesi (kHz)<input data-k="txCorr" type="number" step="0.001"></label>
+      <label>Örnek hızı hedefi (MS/s)<input data-k="rate" type="number" step="0.1" min="2.1" max="10"></label>
+      <label class="chk"><input data-k="afc" type="checkbox">Otomatik frekans izleme (AFC)</label>
+    </fieldset>
+    <fieldset><legend>Görüntü ve ses kaynağı</legend>
+      <label>Kamera<select data-k="cam" id="selCam"></select></label>
+      <label>Kamera çözünürlüğü<select data-k="camSize"><option value="auto">Kendiliğinden</option><option>640x480</option><option>1280x720</option><option>1920x1080</option></select></label>
+      <label>Mikrofon<select data-k="mic" id="selMic"></select></label>
+      <label>Mikrofon kazancı (dB)<input data-k="micGain" type="number" min="-30" max="30" step="1"></label>
+      <label>Yayınlanacak dosya yolu<input data-k="file" placeholder="C:\video\tanitim.mp4"></label>
+      <label>Görüntü sıkıştırma<select data-k="codec"><option value="h265">H.265 (dar bantta daha iyi)</option><option value="h264">H.264 (her alıcı çözer)</option></select></label>
+      <label class="chk"><input data-k="hw" type="checkbox">Ekran kartıyla kodla (NVENC)</label>
+      <p class="hint">OBS için: Ayarlar → Yayın → Özel, sunucu <b>rtmp://127.0.0.1:1935/live</b>, anahtar <b>qo100</b></p>
+    </fieldset>
+    <fieldset><legend>Programlar</legend>
+      <label>FFmpeg yolu<input data-k="ffmpeg" id="inFf"></label>
+      <label>Kayıt klasörü<input data-k="recDir" placeholder="program klasörü\kayitlar"></label>
+      <div class="inl"><button type="button" class="push" id="btnScan">AYGITLARI TARA</button></div>
+      <p class="hint" id="scanMsg"></p>
+    </fieldset>
+  </div>
+  <div class="row"><button class="push" id="svcClose" value="ok">KAPAĞI KAPAT</button></div></form>
+</dialog>
+<script src="panel.js"></script>
+</body>
+</html>
