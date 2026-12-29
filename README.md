@@ -8,6 +8,12 @@ Windows için, analog göstergeli, eski cihaz görünümlü QO-100 (Es'hail-2) D
 
 *Ekran görüntüsü deneme kipindendir; sinyaller yapaydır.*
 
+## Kullanım videosu
+
+https://github.com/user-attachments/assets/8de45516-0f02-48eb-b329-d58ee175cb0a
+
+Türkçe anlatımlı, 3 dakika 41 saniye. Önce QO-100 ve DATV'yi, sonra programın kullanımını anlatır. Videodaki sinyaller yapaydır.
+
 ## Kullanım
 
 1. **Releases** bölümünden `TADATV.exe` dosyasını indirip kendi klasörüne koyun ve çalıştırın.
